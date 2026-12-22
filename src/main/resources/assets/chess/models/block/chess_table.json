@@ -1,1 +1,1 @@
-{"parent":"minecraft:block/cube_bottom_top","textures":{"top":"minecraft:block/crafting_table_top","side":"minecraft:block/dark_oak_planks","bottom":"minecraft:block/dark_oak_planks"}}
+{"parent":"minecraft:block/cube","textures":{"up":"chess:block/table_top","down":"chess:block/table_side","north":"chess:block/table_front","south":"chess:block/table_front","east":"chess:block/table_side","west":"chess:block/table_side","particle":"chess:block/table_side"}}

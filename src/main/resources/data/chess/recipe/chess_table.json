@@ -1,3 +1,1 @@
-{"type":"minecraft:crafting_shaped","pattern":["WBW","PPP","P P"],
- "key":{"W":{"item":"minecraft:white_wool"},"B":{"item":"minecraft:black_wool"},"P":{"item":"minecraft:oak_planks"}},
- "result":{"id":"chess:chess_table","count":1}}
+{"type":"minecraft:crafting_shaped","pattern":["WBW","PPP","P P"],"key":{"W":{"item":"minecraft:white_wool"},"B":{"item":"minecraft:black_wool"},"P":{"tag":"minecraft:planks"}},"result":{"id":"chess:chess_table","count":1}}

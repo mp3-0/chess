@@ -35,8 +35,17 @@ public class ChessMod implements ModInitializer {
         }
     };
 
+    /** Блоки-модели фигур: [белые/чёрные][тип-1]. Предметов у них нет. */
+    public static final Block[][] PIECES = new Block[2][6];
+
     @Override
     public void onInitialize() {
+        String[] names = {"pawn", "knight", "bishop", "rook", "queen", "king"};
+        for (int c = 0; c < 2; c++)
+            for (int i = 0; i < 6; i++)
+                PIECES[c][i] = Registry.register(Registries.BLOCK,
+                        Identifier.of("chess", names[i] + (c == 0 ? "_white" : "_black")),
+                        new Block(AbstractBlock.Settings.create().nonOpaque()));
         Identifier id = Identifier.of("chess", "chess_table");
         Registry.register(Registries.BLOCK, id, TABLE);
         Item item = Registry.register(Registries.ITEM, id, new BlockItem(TABLE, new Item.Settings()));

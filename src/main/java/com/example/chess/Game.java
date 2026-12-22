@@ -201,15 +201,7 @@ final class Game {
         built.add(pos);
     }
 
-    /** Фигуры: набор кубоидов {ширина, низ, высота, глубина}. */
-    private static final float[][][] SHAPES = {
-        {{1f, 0, .25f, 1f}, {.5f, .25f, .7f, .5f}, {.7f, .95f, .5f, .7f}},                              // пешка
-        {{1.2f, 0, .3f, 1.2f}, {.6f, .3f, 1.1f, .6f}, {.6f, 1.4f, .6f, 1.3f}},                          // конь
-        {{1.2f, 0, .3f, 1.2f}, {.6f, .3f, 1.5f, .6f}, {.8f, 1.8f, .5f, .8f}, {.2f, 2.3f, .4f, .2f}},   // слон
-        {{1.3f, 0, .3f, 1.3f}, {.9f, .3f, 1.3f, .9f}, {1.3f, 1.6f, .4f, 1.3f}},                         // ладья
-        {{1.3f, 0, .3f, 1.3f}, {.7f, .3f, 2f, .7f}, {1.2f, 2.3f, .3f, 1.2f}, {.4f, 2.6f, .4f, .4f}},   // ферзь
-        {{1.3f, 0, .3f, 1.3f}, {.8f, .3f, 2.3f, .8f}, {.25f, 2.6f, .9f, .25f}, {.8f, 3f, .25f, .25f}}  // король
-    };
+    private static final float SIZE = 1.4f;
 
     private void drawPieces() {
         pieces.forEach(Entity::discard);
@@ -217,11 +209,13 @@ final class Game {
         for (int sq = 0; sq < 64; sq++) {
             int p = board.s[sq];
             if (p == 0) continue;
-            BlockState state = (p > 0 ? Blocks.SMOOTH_QUARTZ : Blocks.POLISHED_BLACKSTONE).getDefaultState();
-            if (sq == selected) state = Blocks.EMERALD_BLOCK.getDefaultState();
-            Vec3d center = center(sq);
-            for (float[] c : SHAPES[Math.abs(p) - 1])
-                pieces.add(display(state, center, -c[0] / 2, c[1], -c[3] / 2, c[0], c[2], c[3]));
+            boolean white = p > 0;
+            BlockState state = ChessMod.PIECES[white ? 0 : 1][Math.abs(p) - 1].getDefaultState();
+            float shift = (white ? -SIZE : SIZE) / 2;
+            float lift = sq == selected ? 0.5f : 0;
+            Entity e = display(state, center(sq), shift, lift, shift, SIZE, SIZE, SIZE);
+            if (!white) turnAround(e);
+            pieces.add(e);
         }
         if (selected < 0) return;
         for (Board.Move m : board.legalMoves())
@@ -249,6 +243,13 @@ final class Game {
         e.addCommandTag("sky_chess");
         world.spawnEntity(e);
         return e;
+    }
+
+    /** Чёрные смотрят в сторону белых. */
+    private static void turnAround(Entity e) {
+        NbtCompound nbt = e.writeNbt(new NbtCompound());
+        nbt.getCompound("transformation").put("left_rotation", floats(0, 1, 0, 0));
+        e.readNbt(nbt);
     }
 
     private static NbtList floats(float... values) {
